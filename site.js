@@ -1,0 +1,96 @@
+(() => {
+  const loading = document.querySelector('.loading');
+  if (loading) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('kit-loading') === '1'; sessionStorage.setItem('kit-loading', '1'); } catch (e) { /* 保存できない設定でも動く */ }
+    if (window.__kitCheck || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) loading.remove();
+  }
+
+  const header = document.querySelector('.header');
+  const fv = document.querySelector('.fv');
+  const onScroll = () => header.classList.toggle('is-scrolled', !fv || window.scrollY > fv.offsetHeight - header.offsetHeight);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const btn = document.querySelector('.menu-btn');
+  const drawer = document.querySelector('.drawer');
+  if (btn && drawer) {
+    const headerBox = () => {
+      const top = header.getBoundingClientRect().top;
+      const h = Math.max(header.offsetHeight, ...[...header.querySelectorAll('.logo, .header__acts, .menu-btn')].map((e) => e.getBoundingClientRect().bottom - top));
+      document.documentElement.style.setProperty('--header-box', `${Math.ceil(h)}px`);
+    };
+    headerBox();
+    window.addEventListener('resize', headerBox);
+    const set = (open) => {
+      if (open) headerBox();
+      drawer.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      document.documentElement.classList.toggle('is-locked', open);
+    };
+    const subs = [...drawer.querySelectorAll('.drawer__pm')];
+    const setSub = (pm, open) => {
+      pm.setAttribute('aria-expanded', String(open));
+      pm.closest('.drawer__has-sub')?.classList.toggle('is-sub-open', open);
+      const label = pm.getAttribute('aria-label') || '';
+      pm.setAttribute('aria-label', open ? label.replace(/開く$/, '閉じる') : label.replace(/閉じる$/, '開く'));
+    };
+    subs.forEach((pm) => pm.addEventListener('click', () => setSub(pm, pm.getAttribute('aria-expanded') !== 'true')));
+    btn.addEventListener('click', () => { const open = !drawer.classList.contains('is-open'); if (!open) subs.forEach((pm) => setSub(pm, false)); set(open); });
+    drawer.addEventListener('click', (e) => { if (e.target.closest('a')) { subs.forEach((pm) => setSub(pm, false)); set(false); } });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { subs.forEach((pm) => setSub(pm, false)); set(false); } });
+  }
+
+  const enHeads = [...new Set([...document.querySelectorAll('.mask')].map((m) => m.parentElement))];
+  enHeads.forEach((t) => [...t.children].filter((c) => c.classList.contains('mask')).forEach((m, i) => m.style.setProperty('--m', i)));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      if (el.classList.contains('rv')) {
+        const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('rv'));
+        el.style.setProperty('--rv-delay', `${sibs.indexOf(el) * 0.12}s`);
+      }
+      el.classList.add('is-on');
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv, .ttl__en').forEach((el) => io.observe(el));
+  enHeads.forEach((el) => io.observe(el));
+
+  document.querySelectorAll('form[data-todo]').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
+
+})();
+
+/* ---------- 案件の動き：KV の写真の切り替え（本番は動画）とキャッチ2案の切り替え（確認用） ---------- */
+(() => {
+  const kv = document.querySelector('.kv');
+  if (!kv) return;
+  const slides = kv.querySelectorAll('.kv__slide');
+  let i = 0;
+  if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on'); }, 5000);
+  }
+  const cs = kv.querySelectorAll('.kv__c');
+  const bs = kv.querySelectorAll('.kv__switch button');
+  bs.forEach((b) => b.addEventListener('click', () => {
+    bs.forEach((x) => x.classList.toggle('is-on', x === b));
+    cs.forEach((c, n) => c.classList.toggle('is-on', String(n) === b.dataset.c));
+  }));
+})();
+
+/* メッセージの「もっと読む」（無印良品の型：最初は数行だけ見せて開く） */
+(() => {
+  const btn = document.querySelector('.msg__toggle');
+  const body = document.querySelector('.msg__body');
+  if (!btn || !body) return;
+  body.classList.add('is-closed');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    body.classList.toggle('is-closed', !open);
+    btn.lastChild.textContent = open ? '閉じる' : 'もっと読む';
+  });
+})();
