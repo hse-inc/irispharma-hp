@@ -55,9 +55,9 @@
 .split__txt > .h2 { margin-top: calc(var(--sp-1) - var(--sp-p)); margin-bottom: var(--sp-p); }
 .split__txt > .mbtn, .split__txt > .links { margin-top: var(--sp-p); }
 @media (min-width: 960px) {
-  .split { grid-template-columns: 50fr 50fr; align-items: center; column-gap: 0; }
-  .split__img { aspect-ratio: 16 / 10; }   
-  .split__txt { max-width: 520px; padding-inline: 96px var(--gutter); }   
+  .split { grid-template-columns: 57fr 43fr; align-items: center; column-gap: 0; }   
+  .split__img { aspect-ratio: 16 / 10; }
+  .split__txt { padding-inline: 10vw 6vw; }   
   .split:not(.split--r) .split__txt > .h2 { font-size: clamp(24px, 2.4vw, 32px); }
   
   .split--r { grid-template-columns: 52fr 48fr; }
