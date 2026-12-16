@@ -62,7 +62,7 @@
   --sp-b: 32px;
   --sp-g: 48px;
   --sp-s: 80px;
-  --sec-y: 96px;
+  --sec-y: 80px;
   --gutter: 20px;
   --frame: 10px;
   --wrap: 1200px;
@@ -85,7 +85,7 @@
     --sp-b: 40px;
     --sp-g: 64px;
     --sp-s: 120px;
-    --sec-y: 160px;
+    --sec-y: 128px;   
     --gutter: 48px;
     --frame: 16px;
     --header-h: 72px;
@@ -93,5 +93,5 @@
   }
 }
 @media (min-width: 1600px) {
-  :root { --fs-body: 17px; --wrap: 1400px; --sp-s: 140px; --sec-y: 190px; }
+  :root { --fs-body: 17px; --wrap: 1400px; --sp-s: 140px; --sec-y: 150px; }
 }
