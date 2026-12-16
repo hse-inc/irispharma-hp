@@ -93,3 +93,25 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: 0.6 });
   nums.forEach((el) => { el.textContent = '0'; io.observe(el); });
 })();
+
+(() => {
+  const tabs = [...document.querySelectorAll('.ask__tab')];
+  if (!tabs.length) return;
+  const sel = (t) => tabs.forEach((b) => {
+    const on = b === t;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+    const p = document.getElementById(b.getAttribute('aria-controls'));
+    p.hidden = !on;
+    if (on) p.querySelectorAll('.rv').forEach((e) => e.classList.add('is-on'));
+  });
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => sel(b));
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      sel(n); n.focus();
+    });
+  });
+})();
