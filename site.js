@@ -73,12 +73,6 @@
   if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setInterval(() => { slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on'); }, 5000);
   }
-  const cs = kv.querySelectorAll('.kv__c');
-  const bs = kv.querySelectorAll('.kv__switch button');
-  bs.forEach((b) => b.addEventListener('click', () => {
-    bs.forEach((x) => x.classList.toggle('is-on', x === b));
-    cs.forEach((c, n) => c.classList.toggle('is-on', String(n) === b.dataset.c));
-  }));
 })();
 
 /* 数字の数え上げ（画面に入ったら 0 から。Studio では埋め込みのコードで同じ動きを入れる） */
