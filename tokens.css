@@ -9,6 +9,7 @@
   --c-pale: #f5f5f5;
   --c-ink: #3c3c43;
   --c-ink-soft: #6b6b72;
+  --c-ink-mid: #55555c;
   --c-line: #c4c4c6;
   --c-dark: #f5f5f5;   
   --c-dark-text: #3c3c43;
@@ -22,7 +23,7 @@
   --c-step-4: #6b6b72;
   --c-step-5: #3c3c43;
   --c-yt: #ff0033;   
-  --c-yt-bar: rgba(0, 0, 0, 0.55);
+  --c-yt-bar: rgba(0, 0, 0, 0.8);
   --c-on-photo: #ffffff;
   --c-shade: rgba(20, 20, 24, 0.35);
   --c-shade-0: rgba(20, 20, 24, 0);
