@@ -117,11 +117,8 @@
 })();
 
 (() => {
-  const n = { a: 0, b: 1 }[new URLSearchParams(location.search).get('c')];
-  const sw = document.querySelector('.kv__switch');
-  if (n === undefined || !sw) return;
-  sw.querySelectorAll('button')[n]?.click();
-  sw.style.display = 'none';
+  const p = new URLSearchParams(location.search).get('p');
+  if (p === 'a' || p === 'b') document.documentElement.dataset.plan = p;
 })();
 
 (() => {

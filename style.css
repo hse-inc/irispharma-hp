@@ -230,3 +230,16 @@
 .pick__t { font-family: var(--ff-head); font-size: 20px; font-weight: 800; line-height: 1.5; }
 .pick__go { justify-self: start; font-size: var(--fs-label); font-weight: 700; border-bottom: 1px solid currentColor; }
 @media (min-width: 960px) { .pick__g { grid-template-columns: 1fr 1fr; } }
+
+.pa, .num__ic--a { display: none; }
+[data-plan="a"] .pa { display: inline; }
+[data-plan="a"] .pb, [data-plan="a"] .ask__tabs, [data-plan="a"] .num__ring svg { display: none; }
+[data-plan="a"] .num__ring { display: block; width: auto; aspect-ratio: auto; }
+[data-plan="a"] .num__ic--a { display: block; }
+[data-plan="a"] .nums__list { gap: var(--sp-g) var(--sp-p); }
+[data-plan="a"] .num { grid-column: auto; grid-row: auto; padding: 0; gap: var(--sp-1); background: none; }
+[data-plan="a"] .num--ring { order: 1; }
+[data-plan="a"] .nums__list > li:nth-child(n+4) { order: 2; }
+[data-plan="a"] .num--ring .num__val { font-size: var(--fs-num); }
+[data-plan="a"] .num__ic .hole { fill: var(--c-pale); }
+[data-plan="a"] .num__ic .vein { stroke: var(--c-pale); }
