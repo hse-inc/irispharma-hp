@@ -147,6 +147,7 @@
 .ask__q { position: relative; margin: 0; padding: 52px var(--sp-b) var(--sp-b); border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-base); font-weight: 500; line-height: 1.9; }
 .ask__q::before { content: "\201C"; position: absolute; left: 26px; top: 6px; font-family: Georgia, "Times New Roman", serif; font-size: 64px; line-height: 1; color: var(--c-accent); }
 .ask__q::after { content: ""; position: absolute; left: 30px; top: -9px; width: 16px; height: 16px; border-top: 1px solid var(--c-line); border-left: 1px solid var(--c-line); background: var(--c-base); transform: rotate(45deg); }
+.msg__note { font-size: var(--fs-small); color: var(--c-ink-soft); }
 .ask__note { margin-top: var(--sp-b); font-size: var(--fs-small); color: var(--c-ink-soft); }
 @media (min-width: 960px) { .ask__grid { grid-template-columns: repeat(3, 1fr); column-gap: var(--sp-b); } }
 
@@ -160,7 +161,7 @@
 .yt__play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; border-radius: 14px; background: var(--c-yt); transform: translate(-50%, -50%); transition: transform 0.3s var(--ease); }
 .yt__play::after { content: ""; position: absolute; left: 27px; top: 14px; border-left: 18px solid var(--c-on-photo); border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
 @media (hover: hover) { .yt:hover .yt__play { transform: translate(-50%, -50%) scale(1.08); } }
-@media (max-width: 599px) { .yt__bar { padding: 8px 10px 24px; gap: 8px; } .yt__ch { width: 28px; height: 28px; font-size: 13px; } .yt__ttl { font-size: 13px; } .yt__play { width: 52px; height: 36px; border-radius: 10px; } .yt__play::after { left: 21px; top: 10px; border-left-width: 13px; border-top-width: 8px; border-bottom-width: 8px; } }
+@media (max-width: 599px) { .yt__bar { display: none; } .yt__play { width: 52px; height: 36px; border-radius: 10px; } .yt__play::after { left: 21px; top: 10px; border-left-width: 13px; border-top-width: 8px; border-bottom-width: 8px; } }   
 .people { display: grid; gap: var(--sp-g); }
 .person { display: grid; gap: var(--sp-p); align-content: start; }
 .person__img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--c-pale); }
@@ -196,7 +197,7 @@
 }
 
 .entry { position: relative; padding-block: var(--sp-s) var(--sec-y); }
-.entry::before { content: ""; position: absolute; left: 0; right: 0; top: 45%; bottom: var(--sp-s); background: var(--c-pale); }
+.entry::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--sp-s) + 31vw); bottom: var(--sp-s); background: var(--c-pale); }   
 .entry__in { position: relative; display: grid; }
 .entry__img { aspect-ratio: 16 / 10; overflow: hidden; }
 .entry__img img { width: 100%; height: 100%; object-fit: cover; }
@@ -210,6 +211,22 @@
 @media (min-width: 960px) {
   .entry__in { grid-template-columns: 1fr 1fr; align-items: stretch; column-gap: 80px; width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto; }
   .entry__img { aspect-ratio: auto; height: 100%; min-height: 360px; }   
+  .entry::before { top: calc(45% + 40px); bottom: calc(var(--sp-s) - 64px); }   
   .entry__box { align-content: center; }
   .entry__box { padding: 0; }
 }
+
+.pick { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: var(--c-pale); }
+.pick[hidden] { display: none; }
+.pick__in { max-width: 1120px; margin: 0 auto; padding: 64px var(--gutter) 80px; }
+.pick__ttl { font-family: var(--ff-head); font-size: 28px; font-weight: 800; line-height: 1.5; }
+.pick__lead { margin: 12px 0 40px; font-size: var(--fs-label); color: var(--c-ink-soft); }
+.pick__g { display: grid; gap: 24px; }
+.pick__c { display: grid; gap: 16px; padding: 16px 16px 24px; border-radius: 8px; background: var(--c-base); color: inherit; text-decoration: none; transition: transform .2s; }
+.pick__c:hover { transform: translateY(-4px); }
+.pick__c img { width: 100%; height: auto; border-radius: 4px; }
+.pick__h { display: flex; align-items: center; gap: 16px; }
+.pick__k { font-family: var(--ff-en); font-size: 48px; font-weight: 700; line-height: 1; color: var(--c-accent); }
+.pick__t { font-family: var(--ff-head); font-size: 20px; font-weight: 800; line-height: 1.5; }
+.pick__go { justify-self: start; font-size: var(--fs-label); font-weight: 700; border-bottom: 1px solid currentColor; }
+@media (min-width: 960px) { .pick__g { grid-template-columns: 1fr 1fr; } }

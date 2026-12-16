@@ -115,3 +115,18 @@
     });
   });
 })();
+
+(() => {
+  const n = { a: 0, b: 1 }[new URLSearchParams(location.search).get('c')];
+  const sw = document.querySelector('.kv__switch');
+  if (n === undefined || !sw) return;
+  sw.querySelectorAll('button')[n]?.click();
+  sw.style.display = 'none';
+})();
+
+(() => {
+  const pk = document.getElementById('pick');
+  if (!pk || !new URLSearchParams(location.search).has('select')) return;
+  pk.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+})();
