@@ -109,3 +109,17 @@
     });
   });
 })();
+
+(() => {
+  if (window.__kitCheck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const heads = document.querySelectorAll('.h2');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  heads.forEach((h) => { h.classList.add('is-blur'); io.observe(h); });
+  const sweep = () => heads.forEach((h) => { if (h.getBoundingClientRect().top < innerHeight * 0.88) { h.classList.add('is-in'); io.unobserve(h); } });
+  addEventListener('load', sweep);
+  addEventListener('hashchange', sweep);
+})();
