@@ -210,5 +210,5 @@
   .entry__box { padding: 0; }
 }
 
-.h2.is-blur { opacity: 0; filter: blur(12px); transition: opacity 1.6s var(--ease), filter 1.6s var(--ease); }
-.h2.is-blur.is-in { opacity: 1; filter: none; }
+.h2.is-blur, .kv__catch.is-blur { opacity: 0; filter: blur(12px); transition: opacity 1.6s var(--ease), filter 1.6s var(--ease); }
+.h2.is-blur.is-in, .kv__catch.is-blur.is-in { opacity: 1; filter: none; }

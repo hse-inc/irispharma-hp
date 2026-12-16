@@ -122,4 +122,10 @@
   const sweep = () => heads.forEach((h) => { if (h.getBoundingClientRect().top < innerHeight * 0.88) { h.classList.add('is-in'); io.unobserve(h); } });
   addEventListener('load', sweep);
   addEventListener('hashchange', sweep);
+  const kv = document.querySelector('.kv__catch');
+  if (kv) {
+    kv.classList.add('is-blur');
+    const wait = document.querySelector('.loading') ? 1900 : 300;
+    setTimeout(() => kv.classList.add('is-in'), wait);
+  }
 })();
