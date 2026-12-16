@@ -81,16 +81,15 @@
   }));
 })();
 
-/* メッセージの「もっと読む」（無印良品の型：最初は数行だけ見せて開く） */
+/* 数字の数え上げ（画面に入ったら 0 から。Studio では埋め込みのコードで同じ動きを入れる） */
 (() => {
-  const btn = document.querySelector('.msg__toggle');
-  const body = document.querySelector('.msg__body');
-  if (!btn || !body) return;
-  body.classList.add('is-closed');
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    body.classList.toggle('is-closed', !open);
-    btn.lastChild.textContent = open ? '閉じる' : 'もっと読む';
-  });
+  const nums = document.querySelectorAll('.num__n[data-count]');
+  if (!nums.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const run = (el) => {
+    const to = Number(el.dataset.count); const t0 = performance.now(); const dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: 0.6 });
+  nums.forEach((el) => { el.textContent = '0'; io.observe(el); });
 })();

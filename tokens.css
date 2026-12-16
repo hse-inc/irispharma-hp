@@ -16,6 +16,13 @@
   --c-dark-ghost: #c4c4c6;
   --c-kv-shadow: rgba(0, 0, 0, 0.8);
   --c-mask: #000;
+  --c-step-1: #f1f1f2;   
+  --c-step-2: #e2e2e4;
+  --c-step-3: #cfcfd3;
+  --c-step-4: #6b6b72;
+  --c-step-5: #3c3c43;
+  --c-yt: #ff0033;   
+  --c-yt-bar: rgba(0, 0, 0, 0.55);
   --c-on-photo: #ffffff;
   --c-shade: rgba(20, 20, 24, 0.35);
   --c-shade-0: rgba(20, 20, 24, 0);
@@ -24,6 +31,7 @@
   --c-ph-2: #8e9bb3;
 
   
+  --ff-head: "M PLUS 1p", "Noto Sans JP", "Hiragino Sans", sans-serif;   
   --ff-body: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --ff-en: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --ff-min: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
