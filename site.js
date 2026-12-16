@@ -109,15 +109,3 @@
     });
   });
 })();
-
-(() => {
-  const p = new URLSearchParams(location.search).get('p');
-  if (p === 'a' || p === 'b') document.documentElement.dataset.plan = p;
-})();
-
-(() => {
-  const pk = document.getElementById('pick');
-  if (!pk || !new URLSearchParams(location.search).has('select')) return;
-  pk.hidden = false;
-  document.documentElement.style.overflow = 'hidden';
-})();
